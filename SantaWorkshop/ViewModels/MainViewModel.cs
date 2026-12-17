@@ -129,6 +129,7 @@ namespace SantaWorkshop.ViewModels
                 StatusText = "The day is over, no hours left.";
             }
             Refresh();
+
         }
     }
 }

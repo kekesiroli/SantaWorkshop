@@ -150,7 +150,5 @@ namespace SantaWorkshop.Models
             HoursLeft -= 1;
             return true;
         }
-
-       
     }
 }
