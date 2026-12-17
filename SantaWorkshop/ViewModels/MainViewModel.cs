@@ -1,6 +1,7 @@
-using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.Input;
 using SantaWorkshop.Models;
+using System.Collections.ObjectModel;
+using System.Windows.Media.Media3D;
 
 namespace SantaWorkshop.ViewModels
 {
@@ -70,6 +71,10 @@ namespace SantaWorkshop.ViewModels
             GatherWoodCommand = new RelayCommand(GatherWood);
             MixPaintCommand = new RelayCommand(MixPaint);
 
+            BuildCarCommand = new RelayCommand(() => BuildToy(ToyType.Car));
+            BuildDollCommand = new RelayCommand(() => BuildToy(ToyType.Doll));
+            BuildRobotCommand = new RelayCommand(() => BuildToy(ToyType.Robot));
+
             StatusText = "Welcome to Santa's workshop!";
             Refresh();
         }
@@ -129,7 +134,23 @@ namespace SantaWorkshop.ViewModels
                 StatusText = "The day is over, no hours left.";
             }
             Refresh();
+        }
 
+        public RelayCommand BuildCarCommand { get; }
+        public RelayCommand BuildDollCommand { get; }
+        public RelayCommand BuildRobotCommand { get; }
+
+        private void BuildToy(ToyType toy)
+        {
+            if (_workshop.Build(toy) == true)
+            {
+                StatusText = (_workshop.GetToyName(toy)) + " built";
+            }
+            else
+            {
+                StatusText = "Not enough materials or hours left.";
+            }
+            Refresh();
         }
     }
 }

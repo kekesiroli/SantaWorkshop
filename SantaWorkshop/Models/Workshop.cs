@@ -150,5 +150,33 @@ namespace SantaWorkshop.Models
             HoursLeft -= 1;
             return true;
         }
+
+        public bool CanBuild(ToyType toy)
+        {
+            if (_hoursLeft > 0 && Wood >= GetWoodCost(toy) && Paint >= GetPaintCost(toy))
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        public bool Build(ToyType toy)
+        {
+            if (CanBuild(toy) == false)
+            {
+                return false;
+            }
+            else
+            {
+                Wood -= GetWoodCost(toy);
+                Paint -= GetPaintCost(toy);
+                _workbench.Add(toy);
+                HoursLeft -= 1;
+                return true;
+            }
+        }
     }
 }
