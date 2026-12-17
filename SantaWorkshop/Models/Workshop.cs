@@ -13,6 +13,7 @@ namespace SantaWorkshop.Models
         private List<Order> _orders;
         private Random _random;
 
+
         public int Wood
         {
             get { return _wood; }
@@ -52,13 +53,7 @@ namespace SantaWorkshop.Models
             _random = new Random();
             _workbench = new List<ToyType>();
             _orders = new List<Order>();
-            Wood = 0;
-            Paint = 0;
-            HoursLeft = 20;
-            Score = 0;
-            AddRandomOrder();
-            AddRandomOrder();
-            AddRandomOrder();
+            Reset();
         }
 
         public bool GatherWood()
@@ -177,6 +172,46 @@ namespace SantaWorkshop.Models
                 HoursLeft -= 1;
                 return true;
             }
+        }
+
+        public int LoadSleigh()
+        {
+            if (HoursLeft == 0)
+            {
+                return 0;
+            }
+            int sum = 0;
+            List<Order> delivered = new List<Order>();
+            foreach (Order order in _orders)
+            {
+                if (_workbench.Contains(order.Toy))
+                {
+                    _workbench.Remove(order.Toy);
+                    sum += order.Reward;
+                    delivered.Add(order);
+                }
+            }
+            foreach (Order item in delivered)
+            {
+                _orders.Remove(item);
+                AddRandomOrder();
+            }
+            Score += sum;
+            HoursLeft -= 1;
+            return sum;
+        }
+
+        public void Reset()
+        {
+            Wood = 0;
+            Paint = 0;
+            HoursLeft = 20;
+            Score = 0;
+            _workbench.Clear();
+            _orders.Clear();
+            AddRandomOrder();
+            AddRandomOrder();
+            AddRandomOrder();
         }
     }
 }
